@@ -13,6 +13,25 @@
     <div class="controls" id="controls"></div>
 
     <div class="grid" id="grid"></div>
+
+    <footer>
+      <button type="button" id="help-button">Help</button>
+      <a href="https://github.com/beaurancourt/dice-grid" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+
+    <dialog id="help-dialog">
+      <h2>How it works</h2>
+      <p>Click a die size (<code>d4</code>&ndash;<code>d20</code>) to re-roll all 12 dice.</p>
+      <p>The colored cells show sums:</p>
+      <ul>
+        <li><strong>Red</strong> &mdash; sum of the three dice in that row</li>
+        <li><strong>Blue</strong> &mdash; sum of the two dice in that column (within the same half)</li>
+        <li><strong>Green</strong> &mdash; sum of all six dice in that half</li>
+      </ul>
+      <form method="dialog">
+        <button type="submit">Got it</button>
+      </form>
+    </dialog>
   </main>
 
   <script src="dice-grid.js" defer></script>

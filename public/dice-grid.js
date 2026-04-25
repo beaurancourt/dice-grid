@@ -9,6 +9,10 @@ const state = {
 
 const controlsEl = document.getElementById("controls");
 const gridEl = document.getElementById("grid");
+const helpButton = document.getElementById("help-button");
+const helpDialog = document.getElementById("help-dialog");
+
+helpButton?.addEventListener("click", () => helpDialog?.showModal());
 
 function rollOne(sides) {
   return Math.floor(Math.random() * sides) + 1;

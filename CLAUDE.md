@@ -18,7 +18,7 @@ Deployed to Firebase Hosting (project `dice-grid`). `firebase.json` declares `pu
 
 Three files in `public/`, vanilla JS (deferred classic script — not a module, so opening `public/index.html` directly via `file://` works; modules would be CORS-blocked there):
 
-- `public/index.html` — markup shell. The script relies on two specific element IDs: `#controls` (die-size buttons) and `#grid` (the 6×4 dice grid). Changing these IDs means updating `dice-grid.js` too.
+- `public/index.html` — markup shell. The script binds to four element IDs: `#controls` (die-size buttons) and `#grid` (the 6×4 dice grid) are required; `#help-button` and `#help-dialog` (a native `<dialog>`) are wired up with `?.` so embedders can omit them. Changing these IDs means updating `dice-grid.js` too.
 - `public/dice-grid.js` — all logic. Single global `state` (`{ rolls, sides }`), and `render()` does a full replace of both regions on every change. There is no diffing or partial update — `rollGrid()` mutates state and re-renders.
 - `public/style.css` — colors are CSS custom properties on `:root` (`--row-bg`, `--col-bg`, `--half-bg`, etc.). The README documents these as the supported restyling surface, so prefer adding new vars over hardcoding colors.
 
