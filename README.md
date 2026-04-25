@@ -26,7 +26,7 @@ Click a die size (`d4`–`d20`) to re-roll all 12 dice. The colored cells are su
 
 ## Embed it
 
-The widget is a single `<main class="dice-grid">` element plus a stylesheet and a module script. To embed in your own page:
+The widget is a single `<main class="dice-grid">` element plus a stylesheet and a script. To embed in your own page:
 
 ```html
 <link rel="stylesheet" href="path/to/style.css" />
@@ -35,7 +35,7 @@ The widget is a single `<main class="dice-grid">` element plus a stylesheet and 
   <div class="controls" id="controls"></div>
   <div class="grid" id="grid"></div>
 </main>
-<script type="module" src="path/to/dice-grid.js"></script>
+<script src="path/to/dice-grid.js" defer></script>
 ```
 
 The colors are CSS custom properties on `:root` — override them to restyle.
