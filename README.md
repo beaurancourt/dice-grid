@@ -2,18 +2,20 @@
 
 A tiny dice-rolling widget for tabletop RPGs. Rolls 12 dice at once into a grid and shows row, column, and half-grid sums — handy when you want a pile of pre-rolled values to draw from during a session.
 
-No build step, no dependencies. Just open `index.html` in a browser.
+Hosted at <https://dice-grid.web.app>.
+
+No build step, no dependencies. Just open `public/index.html` in a browser.
 
 ## Try it
 
 ```sh
-open index.html
+open public/index.html
 ```
 
-Or serve the directory however you like:
+Or serve it however you like:
 
 ```sh
-python3 -m http.server 8000
+cd public && python3 -m http.server 8000
 ```
 
 ## Use it

@@ -4,19 +4,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Running
 
-No build, no dependencies, no test suite. Open `index.html` directly, or serve the directory:
+No build, no dependencies, no test suite. Open `public/index.html` directly, or serve from the public dir:
 
 ```sh
-python3 -m http.server 8000
+cd public && python3 -m http.server 8000
 ```
+
+## Hosting
+
+Deployed to Firebase Hosting (project `dice-grid`). `firebase.json` declares `public/` as the deploy root; `firebase deploy --only hosting` ships whatever is in there. Anything outside `public/` (README, LICENSE, CLAUDE.md, .git) is intentionally not served.
 
 ## Architecture
 
-Three files, vanilla JS (deferred classic script — not a module, so `index.html` works when opened directly via `file://`; modules would be CORS-blocked there):
+Three files in `public/`, vanilla JS (deferred classic script — not a module, so opening `public/index.html` directly via `file://` works; modules would be CORS-blocked there):
 
-- `index.html` — markup shell. The script relies on two specific element IDs: `#controls` (die-size buttons) and `#grid` (the 6×4 dice grid). Changing these IDs means updating `dice-grid.js` too.
-- `dice-grid.js` — all logic. Single global `state` (`{ rolls, sides }`), and `render()` does a full replace of both regions on every change. There is no diffing or partial update — `rollGrid()` mutates state and re-renders.
-- `style.css` — colors are CSS custom properties on `:root` (`--row-bg`, `--col-bg`, `--half-bg`, etc.). The README documents these as the supported restyling surface, so prefer adding new vars over hardcoding colors.
+- `public/index.html` — markup shell. The script relies on two specific element IDs: `#controls` (die-size buttons) and `#grid` (the 6×4 dice grid). Changing these IDs means updating `dice-grid.js` too.
+- `public/dice-grid.js` — all logic. Single global `state` (`{ rolls, sides }`), and `render()` does a full replace of both regions on every change. There is no diffing or partial update — `rollGrid()` mutates state and re-renders.
+- `public/style.css` — colors are CSS custom properties on `:root` (`--row-bg`, `--col-bg`, `--half-bg`, etc.). The README documents these as the supported restyling surface, so prefer adding new vars over hardcoding colors.
 
 ### Grid layout (the non-obvious part)
 
@@ -35,4 +39,4 @@ C C C  H
 
 ### Embedding contract
 
-The README advertises the widget as embeddable: a consumer page provides `<div id="controls">` and `<div id="grid">` inside `<main class="dice-grid">`, links the stylesheet, and loads the module. Treat those IDs and the CSS custom property names as the public API — renaming them is a breaking change for embedders.
+The README advertises the widget as embeddable: a consumer page provides `<div id="controls">` and `<div id="grid">` inside `<main class="dice-grid">`, links the stylesheet, and loads the script. Treat those IDs and the CSS custom property names as the public API — renaming them is a breaking change for embedders.
